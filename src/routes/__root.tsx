@@ -1,3 +1,5 @@
+import { SiteHeader } from "@/components/premium/SiteHeader";
+import logo1971 from "@/assets/the1971-logo.png";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -126,7 +128,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
-      <Header />
+      <SiteHeader accent="#137547" brand={<img src={logo1971} alt="Thè 1971" className="h-16 w-16 object-contain" />} nav={[{ label: "Menu", href: "/menu" }, { label: "About", href: "/about" }, { label: "Gallery", href: "/gallery" }, { label: "Book", href: "/book" }, { label: "Contact", href: "/contact" }]} phone={"01582 766954"} orderUrl={"https://the1971.co.uk/"} />
       <main id="main"><Outlet /></main>
       <Footer />
       <Chatbot />
