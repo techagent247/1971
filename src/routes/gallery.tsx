@@ -42,10 +42,10 @@ function Gallery() {
           {cats.map((c) => <button key={c} onClick={() => setCat(c)} className={`border px-4 py-2 text-xs uppercase tracking-widest ${cat === c ? "border-primary bg-primary text-primary-foreground" : "border-input"}`}>{c}</button>)}
         </div>
         {list.length ? (
-          <div className="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3">
+          <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
             {list.map((g, i) => (
-              <button key={g.id} onClick={() => setIdx(i)} className="mb-4 block w-full overflow-hidden">
-                <img src={g.src} alt={g.alt} loading="lazy" className="w-full transition-transform duration-700 hover:scale-105" />
+              <button key={g.id} onClick={() => setIdx(i)} data-cursor="View" className="group block w-full overflow-hidden rounded-2xl">
+                <img src={g.src} alt={g.alt} loading="lazy" data-fx-skip className="aspect-square h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
               </button>
             ))}
           </div>

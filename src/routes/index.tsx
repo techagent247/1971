@@ -131,7 +131,6 @@ function Home() {
               <SectionTitle eyebrow="From Our Kitchen" title="Rooted in Bengal, served in Harpenden">
                 <p>{restaurantStory.cuisine}</p>
               </SectionTitle>
-              <p className="mt-4 text-xs text-muted-foreground">Illustrative photography — the restaurant's own dishes coming soon.</p>
             </div>
           </div>
         </div>
