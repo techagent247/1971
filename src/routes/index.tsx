@@ -1,3 +1,4 @@
+import { VideoStory } from "@/components/premium/VideoStory";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown, UtensilsCrossed, Landmark, BookOpen, Users, MapPin, Phone, Mail } from "lucide-react";
 import hero from "@/assets/hero.jpg";
@@ -69,6 +70,11 @@ function Home() {
           { name: "Garlic Naan", image: stockPhoto.naan, tag: "Fresh bread" },
         ]}
       />
+      <VideoStory accent="#d4af37" clips={[
+        { src: stockVideo.carving, eyebrow: "The kitchen", title: "Where the magic happens", text: "Fresh spices ground daily, sauces simmered slowly, every dish cooked to order at Thè 1971." },
+        { src: stockVideo.chiliPowder, eyebrow: "The flavour", title: "Spice you can feel", text: "Bold, layered and balanced, the way Indian food is meant to taste." },
+        { src: stockVideo.eveningBar, eyebrow: "The experience", title: "Made to be shared", text: "Dine in, collect or have it delivered hot to your door." },
+      ]} />
 
       {/* 1971 Story */}
       <section id="story" className="relative overflow-hidden py-28 md:py-36">
