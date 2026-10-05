@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Chatbot } from "@/components/site/Chatbot";
+import { SiteFX } from "@/components/premium/SiteFX";
+import { businessInfo } from "@/lib/restaurant";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -128,6 +130,7 @@ function RootComponent() {
       <main id="main"><Outlet /></main>
       <Footer />
       <Chatbot />
+      <SiteFX chat={false} accent="#d4af37" info={{ name: "Thè 1971", phone: businessInfo.phone, address: "36 Station Rd, Harpenden AL5 4ST", hours: "", orderUrl: "https://the1971.co.uk/" }} />
     </QueryClientProvider>
   );
 }

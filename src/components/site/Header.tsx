@@ -1,3 +1,4 @@
+import logo1971 from "@/assets/the1971-logo.png";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -15,8 +16,7 @@ export const navLinks = [
 export function Logo({ light }: { light?: boolean }) {
   return (
     <Link to="/" className={`flex flex-col leading-none ${light ? "text-ink-foreground" : "text-foreground"}`} aria-label="Thè 1971 home">
-      <span className="font-display text-2xl tracking-wide">Thè <span className="text-gold">1971</span></span>
-      <span className="mt-1 text-[0.55rem] uppercase tracking-[0.4em] opacity-70">Bangladeshi Cuisine</span>
+      <img src={logo1971} alt="Thè 1971" className="h-14 w-14 object-contain" />
     </Link>
   );
 }

@@ -9,6 +9,13 @@ import { galleryImages } from "@/lib/gallery";
 import { SectionTitle, HoursTable } from "@/components/site/PageHero";
 import { BookingCta } from "@/components/site/BookingCta";
 import { openChat } from "@/components/site/Chatbot";
+import logo1971 from "@/assets/the1971-logo.png";
+import { VideoHero, HeroButton } from "@/components/premium/VideoHero";
+import { Marquee } from "@/components/premium/Motion";
+import { DishShowcase } from "@/components/premium/DishShowcase";
+import { stockVideo, stockPhoto } from "@/components/premium/stock";
+
+const ACCENT = "#d4af37";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,25 +39,36 @@ const pillars = [
 function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ink text-ink-foreground">
-        <img src={hero} alt="A spread of Bangladeshi dishes in brass serveware" width={1920} height={1088} className="animate-slow-zoom absolute inset-0 h-full w-full object-cover" />
-        <div className="hero-overlay absolute inset-0" />
-        <div className="relative mx-auto max-w-4xl px-6 pt-24 text-center">
-          <p className="eyebrow text-gold animate-rise">Thè 1971 · Bangladeshi Cuisine</p>
-          <h1 className="mt-8 text-5xl leading-[1.05] md:text-8xl animate-rise [animation-delay:200ms]">
-            A Taste of Bangladesh.<br /><em className="text-gold">A Story of 1971.</em>
-          </h1>
-          <p className="mx-auto mt-8 max-w-xl text-lg text-ink-foreground/80 animate-rise [animation-delay:400ms]">
-            Celebrating Bangladeshi cuisine, heritage and the generations who carried its legacy forward.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4 animate-rise [animation-delay:600ms]">
-            <Link to="/menu" className="btn-outline-light">View Menu</Link>
-            <Link to="/book" className="btn-gold">Book a Table</Link>
-          </div>
-        </div>
-        <a href="#story" className="absolute bottom-8 left-1/2 -translate-x-1/2 text-gold animate-drift" aria-label="Scroll to story"><ChevronDown /></a>
-      </section>
+      <VideoHero
+        logo={logo1971}
+        logoAlt="Thè 1971 Bangladeshi Cuisine"
+        accent={ACCENT}
+        slides={[
+          { src: stockVideo.spicesMarket, eyebrow: "Thè 1971 · Bangladeshi Cuisine", title: "A Taste of Bangladesh. A Story of 1971.", subtitle: "Celebrating Bangladeshi cuisine, heritage and the generations who carried its legacy forward." },
+          { src: stockVideo.wokFire, eyebrow: "960+ five-star reviews", title: "Cooked with fire, served with pride", subtitle: "Harpenden's highest-rated Bangladeshi kitchen, 36 Station Road." },
+          { src: stockVideo.waiterServing, eyebrow: "Dine in · Takeaway", title: "Your table is waiting", subtitle: `Book online or call ${businessInfo.phone}.` },
+        ]}
+        actions={<>
+          <HeroButton href="/book" accent={ACCENT}>Book a table</HeroButton>
+          <HeroButton href="/menu" ghost>View menu</HeroButton>
+        </>}
+      />
+      <Marquee items={["Bangladeshi heritage", "Sylheti spice", "Tandoor fire", "Since 1971", "Harpenden"]} accent={ACCENT} />
+      <DishShowcase
+        accent={ACCENT}
+        eyebrow="From our kitchen"
+        title="Plates worth the journey"
+        menuHref="/menu"
+        orderHref={businessInfo.phoneHref}
+        dishes={[
+          { name: "Tandoori Mixed Grill", image: stockPhoto.tandoori, tag: "Tandoor" },
+          { name: "Lamb Biryani", image: stockPhoto.biryani, tag: "Chef's pick" },
+          { name: "Chicken Tikka Masala", image: stockPhoto.butterChicken, tag: "Classic" },
+          { name: "Seekh Kebab", image: stockPhoto.kebab, tag: "Starter" },
+          { name: "Tarka Dal", image: stockPhoto.dal, tag: "Vegetarian" },
+          { name: "Garlic Naan", image: stockPhoto.naan, tag: "Fresh bread" },
+        ]}
+      />
 
       {/* 1971 Story */}
       <section id="story" className="relative overflow-hidden py-28 md:py-36">
