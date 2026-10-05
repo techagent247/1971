@@ -1,3 +1,4 @@
+import { menuCategoryData, menuItemData } from "./menu-data";
 /**
  * Thè 1971 — central approved knowledge base.
  * Every page AND the chatbot read from this file. Update facts here only.
@@ -66,13 +67,10 @@ export type MenuItem = {
   featured?: boolean;
 };
 
-export const menuCategories = [
-  "Starters", "Main Courses", "Bangladeshi Specialities", "Curries", "Rice",
-  "Breads", "Side Dishes", "Desserts", "Drinks",
-];
+export const menuCategories = menuCategoryData;
 
 /** Awaiting the restaurant's real menu. Do not invent dishes or prices. */
-export const menuItems: MenuItem[] = [];
+export const menuItems: MenuItem[] = menuItemData;
 
 export type Award = { id: string; title: string; year?: string; issuer?: string; description?: string };
 /** Only real, supplied awards. */
