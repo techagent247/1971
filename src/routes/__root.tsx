@@ -130,7 +130,7 @@ function RootComponent() {
       <main id="main"><Outlet /></main>
       <Footer />
       <Chatbot />
-      <SiteFX chat={false} accent="#d4af37" info={{ name: "Thè 1971", phone: businessInfo.phone, address: "36 Station Rd, Harpenden AL5 4ST", hours: "", orderUrl: "https://the1971.co.uk/" }} />
+      <SiteFX dark="#06231a" onAccent="#ffffff" chat={false} accent="#137547" info={{ name: "Thè 1971", phone: businessInfo.phone, address: "36 Station Rd, Harpenden AL5 4ST", hours: "", orderUrl: "https://the1971.co.uk/" }} />
     </QueryClientProvider>
   );
 }

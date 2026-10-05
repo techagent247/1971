@@ -144,3 +144,6 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Brand colours from the restaurant's live website */
+:root,.dark{--primary:#137547;--gold:#d4af37;--ring:#137547;--ink:#0a2e1f;--destructive:#be0b19;}

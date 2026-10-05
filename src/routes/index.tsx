@@ -16,7 +16,7 @@ import { Marquee } from "@/components/premium/Motion";
 import { DishShowcase } from "@/components/premium/DishShowcase";
 import { stockVideo, stockPhoto } from "@/components/premium/stock";
 
-const ACCENT = "#d4af37";
+const ACCENT = "#137547";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,7 +70,7 @@ function Home() {
           { name: "Garlic Naan", image: stockPhoto.naan, tag: "Fresh bread" },
         ]}
       />
-      <VideoStory accent="#d4af37" clips={[
+      <VideoStory accent="#137547" clips={[
         { src: stockVideo.carving, eyebrow: "The kitchen", title: "Where the magic happens", text: "Fresh spices ground daily, sauces simmered slowly, every dish cooked to order at Thè 1971." },
         { src: stockVideo.chiliPowder, eyebrow: "The flavour", title: "Spice you can feel", text: "Bold, layered and balanced, the way Indian food is meant to taste." },
         { src: stockVideo.eveningBar, eyebrow: "The experience", title: "Made to be shared", text: "Dine in, collect or have it delivered hot to your door." },
